@@ -78,6 +78,12 @@ const Page: React.FC = () => {
               <a href="mailto:abdulrehmanbhatti976@gmail.com" className="block text-cyan-400 hover:underline">📧 abdulrehmanbhatti976@gmail.com</a>
               <a href="tel:+923458229007" className="block text-cyan-400 hover:underline">📞 345 8229007</a>
             </div>
+            <form className="bg-white p-6 rounded-lg shadow-md max-w-xl mx-auto space-y-4 mt-6">
+              <input type="text" placeholder="Your Name" className="w-full border rounded-lg p-3"/>
+              <input type="email" placeholder="Your Email" className="w-full border rounded-lg p-3"/>
+              <textarea placeholder="Your Message" className="w-full border rounded-lg p-3 h-28"/>
+              <button type="submit" className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Send Message</button>
+            </form>
           </section>
         )}
       </main>
