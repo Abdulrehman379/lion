@@ -1,103 +1,88 @@
-import Image from "next/image";
+"use client"
+import React, { useState } from "react"
 
-export default function Home() {
+const Page: React.FC = () => {
+  const [page, setPage] = useState<"home" | "about" | "contact">("home")
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black text-gray-100 font-sans flex flex-col">
+      {/* Navbar */}
+      <header className="bg-gray-800 shadow-md fixed top-0 w-full z-10">
+        <nav className="flex justify-center gap-8 p-4 font-semibold text-lg">
+          <button onClick={() => setPage("home")} className={`${page==="home" ? "text-cyan-400 border-b-2 border-cyan-400" : "text-gray-400"} hover:text-cyan-300`}>Home</button>
+          <button onClick={() => setPage("about")} className={`${page==="about" ? "text-cyan-400 border-b-2 border-cyan-400" : "text-gray-400"} hover:text-cyan-300`}>About</button>
+          <button onClick={() => setPage("contact")} className={`${page==="contact" ? "text-cyan-400 border-b-2 border-cyan-400" : "text-gray-400"} hover:text-cyan-300`}>Contact</button>
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+      <main className="pt-28 px-6 flex-1">
+        {/* Home */}
+        {page==="home" && (
+          <section className="max-w-5xl mx-auto text-center space-y-8">
+            <h1 className="text-5xl font-extrabold text-cyan-400">Abdul Rehman’s Portfolio</h1>
+            <p className="text-lg text-gray-300 leading-relaxed">
+              Ye ek dark elegant theme hai jo futuristic aur modern look deti hai. 
+              Har page me detail aur style ka khayal rakha gaya hai.
+            </p>
+
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Dark workspace" className="mx-auto rounded-2xl shadow-2xl w-128 max-w-3xl"/>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+              <div className="p-6 bg-gray-800 rounded-lg shadow-md">
+                <h3 className="text-xl font-semibold text-cyan-400 mb-2">⚡ Fast</h3>
+                <p className="text-gray-300">Dark theme websites fast aur attractive hoti hain.</p>
+              </div>
+              <div className="p-6 bg-gray-800 rounded-lg shadow-md">
+                <h3 className="text-xl font-semibold text-cyan-400 mb-2">🎨 Stylish</h3>
+                <p className="text-gray-300">Minimal aur neon design professional lagta hai.</p>
+              </div>
+              <div className="p-6 bg-gray-800 rounded-lg shadow-md">
+                <h3 className="text-xl font-semibold text-cyan-400 mb-2">💻 Modern</h3>
+                <p className="text-gray-300">Tech vibes ke sath futuristic feel aati hai.</p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* About */}
+        {page==="about" && (
+          <section className="max-w-5xl mx-auto text-center space-y-8">
+            <h2 className="text-4xl font-bold text-cyan-400">About Abdul Rehman</h2>
+            <p className="text-lg text-gray-300">
+              Main ek professional web developer hoon jo dark aur elegant websites design karta hoon.
+            </p>
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80" alt="Contact dark" className="rounded-lg shadow-lg w-128 mx-auto"/>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+              <div className="bg-gray-800 p-6 rounded-lg shadow-md">
+                <h3 className="text-2xl font-semibold text-cyan-400 mb-3">Skills</h3>
+                <ul className="list-disc text-left pl-5 space-y-2 text-gray-300">
+                  <li>Dark UI Design</li>
+                  <li>Next.js Development</li>
+                  <li>TypeScript & TailwindCSS</li>
+                </ul>
+              </div>
+              <div className="bg-gray-800 p-6 rounded-lg shadow-md">
+                <h3 className="text-2xl font-semibold text-cyan-400 mb-3">Experience</h3>
+                <p className="text-gray-300">5+ years ka experience modern websites banane ka.</p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Contact */}
+        {page==="contact" && (
+          <section className="max-w-5xl mx-auto text-center space-y-8">
+            <h2 className="text-4xl font-bold text-cyan-400">Contact</h2>
+            <p className="text-gray-300">Mujhse rabta karnay k liye neeche details use karein.</p>
+            <div className="space-y-3 text-lg">
+              <a href="mailto:abdulrehmanbhatti976@gmail.com" className="block text-cyan-400 hover:underline">📧 abdulrehmanbhatti976@gmail.com</a>
+              <a href="tel:+923458229007" className="block text-cyan-400 hover:underline">📞 345 8229007</a>
+            </div>
+          </section>
+        )}
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
-  );
+  )
 }
+
+export default Page
